@@ -14,6 +14,19 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
+:: Add comm-tracker hostname (requires admin on first run)
+findstr /C:"comm-tracker" %WINDIR%\System32\drivers\etc\hosts >nul 2>&1
+if %errorlevel% neq 0 (
+    echo Adding comm-tracker hostname...
+    echo 127.0.0.1    comm-tracker >> %WINDIR%\System32\drivers\etc\hosts 2>nul
+    if %errorlevel% neq 0 (
+        echo [NOTE] Could not add hostname automatically. Run this script as Administrator once,
+        echo        or manually add "127.0.0.1    comm-tracker" to C:\Windows\System32\drivers\etc\hosts
+    ) else (
+        echo Hostname added successfully!
+    )
+)
+
 :: Install dependencies
 echo Installing dependencies...
 python -m pip install flask flask-cors pywin32 psutil --quiet
@@ -23,13 +36,13 @@ echo.
 :: Start the tracker
 echo ============================================
 echo   Starting Communication Time Tracker...
-echo   Dashboard: http://localhost:5000
+echo   Dashboard: http://comm-tracker:5000
 echo   Press Ctrl+C to stop
 echo ============================================
 echo.
 
 :: Open browser after a short delay
-start "" http://localhost:5000
+start "" http://comm-tracker:5000
 
 :: Run the tracker
 python "%~dp0tracker.py"

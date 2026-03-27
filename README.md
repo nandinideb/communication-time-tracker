@@ -18,8 +18,8 @@ Track how much time you spend on **Slack** and **Outlook** daily — automatical
 
 ### Option 1: One-Click Start (Recommended)
 1. Make sure **Python 3.8+** is installed on your Windows machine
-2. Double-click **`start_tracker.bat`** 
-3. The dashboard will open automatically in your browser at `http://localhost:5000`
+2. **Right-click `start_tracker.bat` → Run as Administrator** (first time only, to set up the friendly URL)
+3. The dashboard will open automatically in your browser at **`http://comm-tracker:5000`**
 
 ### Option 2: Manual Start
 ```bash
@@ -29,7 +29,7 @@ python -m pip install flask flask-cors pywin32 psutil
 # 2. Run the tracker
 python tracker.py
 
-# 3. Open your browser to http://localhost:5000
+# 3. Open your browser to http://comm-tracker:5000
 ```
 
 ## 📁 Project Structure

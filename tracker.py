@@ -220,11 +220,11 @@ if __name__ == "__main__":
 
     print("=" * 50)
     print("  📊 Communication Time Tracker")
-    print("  Open http://localhost:5000 in your browser")
+    print("  Open http://comm-tracker:5000 in your browser")
     print("=" * 50)
 
     # Save data when shutting down
     import atexit
     atexit.register(save_data)
 
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    app.run(host="0.0.0.0", port=5000, debug=False)
